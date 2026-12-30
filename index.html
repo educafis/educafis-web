@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAF9F7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>EducaFis — Oposiciones de Educación Física de Secundaria en Madrid (017)</title>
   <meta name="description" content="Preparación de oposiciones de Educación Física de Secundaria en Madrid (Especialidad 017): supuestos biomecánicos, pruebas prácticas, temario redactable en 2 horas y LOMLOE." />
 
@@ -11,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Variables de marca EducaFis + estilos mínimos para la validación nativa de Brevo -->
+  <!-- Variables de marca EducaFis + estilos cabecera auto-hide y validación Brevo -->
   <style>
     :root {
       --ef-paper: #FAF9F7;
@@ -23,6 +26,15 @@
       --ef-terracotta-hover: #BE4116;
       --ef-slate: #475569;
       --ef-hairline: #D8E0E8;
+    }
+
+    #site-header {
+      background-color: var(--ef-paper);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    #site-header.header-hidden {
+      transform: translateY(-100%);
     }
 
     .sib-form-message-panel {
@@ -87,9 +99,9 @@
 <body class="bg-paper text-ink font-sans antialiased selection:bg-terracotta selection:text-white overflow-x-hidden">
 
   <!-- =========================================================
-       CABECERA EDITORIAL FIJA (STICKY)
+       CABECERA EDITORIAL SÓLIDA CON AUTO-HIDE
        ========================================================= -->
-  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-hairline">
+  <header id="site-header" class="sticky top-0 z-40 bg-paper border-b border-hairline">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
       <!-- Logotipo tipográfico + Emblema geométrico SVG -->
       <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
@@ -846,12 +858,6 @@
                     </button>
                   </div>
 
-                  <!-- Aviso legal compacto de Brevo -->
-                  <p class="pt-1 text-[11px] leading-relaxed text-slate/85">
-                    Gestionamos los envíos con Brevo (Unión Europea) siguiendo el RGPD. Puedes darte de baja en un clic cuando quieras. Consulta la
-                    <a href="https://www.brevo.com/es/legal/privacypolicy/" target="_blank" rel="nofollow noopener" class="underline underline-offset-2 hover:text-ink transition-colors">política de privacidad de Brevo</a>.
-                  </p>
-
                   <!-- Campos técnicos ocultos de Brevo -->
                   <input type="text" name="email_address_check" value="" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
                   <input type="hidden" name="locale" value="es" />
@@ -946,7 +952,7 @@
   <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
 
   <!-- =========================================================
-       LÓGICA JAVASCRIPT (TEMARIO 65 TEMAS, MODALES, MENÚ MÓVIL)
+       LÓGICA JAVASCRIPT (TEMARIO 65 TEMAS, MODALES, MENÚ MÓVIL, AUTO-HIDE)
        ========================================================= -->
   <script>
     // 1. LOS 65 TEMAS OFICIALES DE EDUCACIÓN FÍSICA DE SECUNDARIA (BOE)
@@ -1326,6 +1332,7 @@
     const mobileMenu = document.getElementById('mobile-menu');
     const iconOpen = document.getElementById('icon-menu-open');
     const iconClose = document.getElementById('icon-menu-close');
+    const siteHeader = document.getElementById('site-header');
 
     function toggleMobileMenu(forceClose = false) {
       const isHidden = forceClose ? false : mobileMenu.classList.contains('hidden');
@@ -1333,12 +1340,55 @@
       iconOpen.classList.toggle('hidden', isHidden);
       iconClose.classList.toggle('hidden', !isHidden);
       mobileBtn.setAttribute('aria-expanded', String(isHidden));
+      if (isHidden) {
+        siteHeader.classList.remove('header-hidden');
+      }
     }
 
     mobileBtn.addEventListener('click', () => toggleMobileMenu());
     document.querySelectorAll('.mobile-nav-link').forEach((link) => {
       link.addEventListener('click', () => toggleMobileMenu(true));
     });
+
+    // 4. CABECERA AUTO-HIDE (COMPATIBLE CON IOS Y ANDROID)
+    (() => {
+      if (!siteHeader) return;
+
+      let lastScrollY = window.scrollY;
+      const hideThreshold = 80;
+      const deltaThreshold = 6;
+
+      window.addEventListener('scroll', () => {
+        const currentY = window.scrollY;
+
+        // Mantener visible si el menú móvil o un modal están abiertos
+        const menuOpen = !mobileMenu.classList.contains('hidden');
+        const modalOpen = !modalEl.classList.contains('hidden');
+        if (menuOpen || modalOpen) return;
+
+        // Control de rebote superior (iOS overscroll)
+        if (currentY <= 10) {
+          siteHeader.classList.remove('header-hidden');
+          lastScrollY = 0;
+          return;
+        }
+
+        // Evitar parpadeo por rebote inferior (iOS)
+        const atBottom = window.innerHeight + currentY >= document.documentElement.scrollHeight - 10;
+        if (atBottom) return;
+
+        // Ignorar micro-movimientos del dedo
+        if (Math.abs(currentY - lastScrollY) < deltaThreshold) return;
+
+        if (currentY > lastScrollY && currentY > hideThreshold) {
+          siteHeader.classList.add('header-hidden');
+        } else if (currentY < lastScrollY) {
+          siteHeader.classList.remove('header-hidden');
+        }
+
+        lastScrollY = currentY;
+      }, { passive: true });
+    })();
 
     // Inicialización al cargar
     window.addEventListener('DOMContentLoaded', () => {
