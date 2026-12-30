@@ -3,13 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EducaFis — Oposiciones de Educación Física de Secundaria (017)</title>
-  <meta name="description" content="Preparación de oposiciones de Educación Física de Secundaria (Especialidad 017) con rigor de pista, criterio de tribunal, temario redactable en 2 horas y supuestos LOMLOE." />
+  <title>EducaFis — Oposiciones de Educación Física de Secundaria en Madrid (017)</title>
+  <meta name="description" content="Preparación de oposiciones de Educación Física de Secundaria en Madrid (Especialidad 017): supuestos biomecánicos, pruebas prácticas, temario redactable en 2 horas y LOMLOE." />
 
   <!-- Tipografías editoriales y técnicas (Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Variables de marca EducaFis + estilos mínimos para la validación nativa de Brevo -->
+  <style>
+    :root {
+      --ef-paper: #FAF9F7;
+      --ef-surface: #F2EFE9;
+      --ef-navy: #0B1E3B;
+      --ef-navy-hover: #071429;
+      --ef-navy-soft: #EBF0F6;
+      --ef-terracotta: #D94F1E;
+      --ef-terracotta-hover: #BE4116;
+      --ef-slate: #475569;
+      --ef-hairline: #D8E0E8;
+    }
+
+    .sib-form-message-panel {
+      display: none;
+    }
+    .sib-form-message-panel--active {
+      display: flex !important;
+    }
+    .sib-hide-loader-icon {
+      display: none;
+    }
+    .sib-form-block__button-disabled {
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    .entry__error:empty {
+      display: none;
+    }
+    @keyframes ef-spin {
+      to { transform: rotate(360deg); }
+    }
+    .progress-indicator__icon:not(.sib-hide-loader-icon) {
+      display: inline-block;
+      width: 1rem;
+      height: 1rem;
+      animation: ef-spin 0.9s linear infinite;
+    }
+  </style>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,17 +59,20 @@
       theme: {
         extend: {
           colors: {
-            paper: '#F6F3EC',
-            surface: '#EFECE3',
-            forest: {
-              DEFAULT: '#183A2C',
-              hover: '#10291F',
-              soft: '#E6ECE9'
+            paper: 'var(--ef-paper)',
+            surface: 'var(--ef-surface)',
+            navy: {
+              DEFAULT: 'var(--ef-navy)',
+              hover: 'var(--ef-navy-hover)',
+              soft: 'var(--ef-navy-soft)'
             },
-            ink: '#1B1E1C',
-            olive: '#525A54',
-            hairline: '#DCD6C8',
-            terracotta: '#B26438'
+            terracotta: {
+              DEFAULT: 'var(--ef-terracotta)',
+              hover: 'var(--ef-terracotta-hover)'
+            },
+            ink: 'var(--ef-navy)',
+            slate: 'var(--ef-slate)',
+            hairline: 'var(--ef-hairline)'
           },
           fontFamily: {
             serif: ['Newsreader', 'Georgia', 'serif'],
@@ -40,7 +84,7 @@
     };
   </script>
 </head>
-<body class="bg-paper text-ink font-sans antialiased selection:bg-forest selection:text-paper overflow-x-hidden">
+<body class="bg-paper text-ink font-sans antialiased selection:bg-terracotta selection:text-white overflow-x-hidden">
 
   <!-- =========================================================
        CABECERA EDITORIAL FIJA (STICKY)
@@ -49,30 +93,30 @@
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
       <!-- Logotipo tipográfico + Emblema geométrico SVG -->
       <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
-        <span class="w-9 h-9 rounded-lg border border-hairline bg-white flex items-center justify-center text-forest group-hover:border-forest transition-colors">
-          <!-- Emblema minimalista: pista de atletismo / silbato geométrico abstracto -->
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <span class="w-9 h-9 rounded-lg border border-hairline bg-white flex items-center justify-center text-navy group-hover:border-terracotta group-hover:text-terracotta transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="6" width="18" height="12" rx="6" />
             <rect x="6.5" y="9" width="11" height="6" rx="3" />
             <line x1="12" y1="6" x2="12" y2="9" />
-            <circle cx="15.5" cy="12" r="1" fill="currentColor" stroke="none" />
+            <circle cx="15.5" cy="12" r="1.1" fill="currentColor" stroke="none" />
           </svg>
         </span>
         <div class="flex flex-col">
           <span class="font-serif text-xl font-medium tracking-tight text-ink leading-none">EducaFis</span>
-          <span class="font-mono text-[10px] tracking-widest uppercase text-olive mt-0.5">Especialidad 017</span>
+          <span class="font-mono text-[10px] tracking-widest uppercase text-slate mt-0.5">Especialidad 017 · Madrid</span>
         </div>
       </a>
 
       <!-- Navegación escritorio -->
-      <nav class="hidden md:flex items-center gap-8 text-sm text-olive" aria-label="Navegación principal">
+      <nav class="hidden md:flex items-center gap-7 text-sm text-slate" aria-label="Navegación principal">
+        <a href="#madrid" class="hover:text-ink transition-colors">Oposición Madrid</a>
         <a href="#enfoque" class="hover:text-ink transition-colors">Enfoque</a>
-        <a href="#temario" class="hover:text-ink transition-colors">Temario <span class="font-mono text-xs text-olive/80">(65)</span></a>
+        <a href="#temario" class="hover:text-ink transition-colors">Temario <span class="font-mono text-xs text-slate/80">(65)</span></a>
         <a href="#muestras" class="hover:text-ink transition-colors">Muestras</a>
-        <a href="#ecosistema" class="hover:text-ink transition-colors">Campus &amp; pATio</a>
-        <a href="#newsletter" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-forest text-paper font-medium hover:bg-forest-hover transition-colors">
-          <span>Newsletter</span>
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <a href="#ecosistema" class="hover:text-ink transition-colors">Campus & pATio</a>
+        <a href="#newsletter" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-terracotta text-white font-medium hover:bg-terracotta-hover transition-colors">
+          <span>Supuesto gratis</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />
           </svg>
@@ -80,7 +124,7 @@
       </nav>
 
       <!-- Botón hamburguesa móvil -->
-      <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-lg border border-hairline bg-white text-ink hover:border-forest transition-colors" aria-label="Abrir menú" aria-expanded="false">
+      <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-lg border border-hairline bg-white text-ink hover:border-navy transition-colors" aria-label="Abrir menú" aria-expanded="false">
         <svg id="icon-menu-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
           <line x1="4" y1="7" x2="20" y2="7" />
           <line x1="4" y1="12" x2="20" y2="12" />
@@ -95,19 +139,20 @@
 
     <!-- Menú desplegable móvil -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-hairline bg-paper px-5 py-5 space-y-3">
-      <a href="#enfoque" class="mobile-nav-link block py-2 text-base text-ink border-b border-hairline/60">Enfoque</a>
-      <a href="#temario" class="mobile-nav-link block py-2 text-base text-ink border-b border-hairline/60">Temario oficial (65 temas)</a>
-      <a href="#muestras" class="mobile-nav-link block py-2 text-base text-ink border-b border-hairline/60">Muestras de trabajo</a>
-      <a href="#ecosistema" class="mobile-nav-link block py-2 text-base text-ink border-b border-hairline/60">Campus &amp; pATio</a>
-      <a href="#newsletter" class="mobile-nav-link mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-forest text-paper font-medium">
-        <span>Suscribirse a la Newsletter</span>
+      <a href="#madrid" class="mobile-nav-link block py-2 text-base text-ink border-b border-hairline/70">Cómo es la oposición en Madrid</a>
+      <a href="#enfoque" class="mobile-nav-link block py-2 text-base text-ink border-b border-hairline/70">Enfoque EducaFis</a>
+      <a href="#temario" class="mobile-nav-link block py-2 text-base text-ink border-b border-hairline/70">Temario oficial (65 temas)</a>
+      <a href="#muestras" class="mobile-nav-link block py-2 text-base text-ink border-b border-hairline/70">Muestras de trabajo</a>
+      <a href="#ecosistema" class="mobile-nav-link block py-2 text-base text-ink border-b border-hairline/70">Campus & pATio</a>
+      <a href="#newsletter" class="mobile-nav-link mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-terracotta text-white font-medium">
+        <span>Descargar supuesto gratis (La Marcha)</span>
       </a>
     </div>
   </header>
 
   <main id="inicio">
     <!-- =========================================================
-         HERO EDITORIAL ASIMÉTRICO (SIN FOTO DE STOCK)
+         HERO EDITORIAL ASIMÉTRICO
          ========================================================= -->
     <section class="border-b border-hairline">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20 lg:py-24">
@@ -117,57 +162,57 @@
           <div class="lg:col-span-7 lg:pr-6">
             <div class="inline-flex items-center gap-2.5 font-mono text-[11px] sm:text-xs tracking-wider uppercase text-terracotta mb-6">
               <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
-              <span>Oposiciones Educación Física · Secundaria (017)</span>
+              <span>Oposiciones Educación Física · Secundaria Madrid (0590/017)</span>
             </div>
 
             <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-normal tracking-tight text-ink leading-[1.08]">
               Preparación de Educación Física con rigor de pista y criterio de tribunal.
             </h1>
 
-            <p class="mt-6 text-base sm:text-lg text-olive leading-relaxed max-w-2xl">
-              Temas redactables en dos horas reales, supuestos prácticos LOMLOE defendibles y análisis biomecánico aplicado. Menos paja teórica, más criterio docente.
+            <p class="mt-6 text-base sm:text-lg text-slate leading-relaxed max-w-2xl">
+              Temas redactables en dos horas reales, análisis biomecánico aplicado a la prueba práctica de Madrid y supuestos LOMLOE defendibles. Menos paja teórica, más criterio docente.
             </p>
 
             <!-- Acciones principales -->
             <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-              <a href="#temario" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-forest text-paper text-sm sm:text-base font-medium hover:bg-forest-hover transition-colors">
-                <span>Explorar los 65 temas</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <a href="#newsletter" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-terracotta text-white text-sm sm:text-base font-semibold hover:bg-terracotta-hover transition-colors shadow-xs">
+                <span>Descargar supuesto de La Marcha</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="12" y1="5" x2="12" y2="19" />
                   <polyline points="19 12 12 19 5 12" />
                 </svg>
               </a>
-              <a href="#newsletter" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg border border-hairline bg-white text-ink text-sm sm:text-base font-medium hover:border-forest transition-colors">
-                <span>Recibir análisis semanal</span>
+              <a href="#madrid" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg border border-hairline bg-white text-ink text-sm sm:text-base font-medium hover:border-navy transition-colors">
+                <span>Ver las pruebas de Madrid</span>
               </a>
             </div>
 
             <!-- Pie técnico discreto -->
-            <div class="mt-10 pt-6 border-t border-hairline flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-olive">
+            <div class="mt-10 pt-6 border-t border-hairline flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-slate">
               <span class="inline-flex items-center gap-2">
-                <svg class="w-3.5 h-3.5 text-forest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                65 temas estructurados
+                <svg class="w-3.5 h-3.5 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                Práctico biomecánico + Físicas
               </span>
               <span class="text-hairline hidden sm:inline">/</span>
               <span class="inline-flex items-center gap-2">
-                <svg class="w-3.5 h-3.5 text-forest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                Enfoque LOMLOE
+                <svg class="w-3.5 h-3.5 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                Decreto 65/2022 (Madrid)
               </span>
               <span class="text-hairline hidden sm:inline">/</span>
               <span class="inline-flex items-center gap-2">
-                <svg class="w-3.5 h-3.5 text-forest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                Sin humo
+                <svg class="w-3.5 h-3.5 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                65 temas redactables
               </span>
             </div>
           </div>
 
           <!-- Columna derecha: Hoja de trabajo editorial interactiva (5 cols) -->
           <div class="lg:col-span-5">
-            <article class="bg-white border border-hairline rounded-xl p-6 sm:p-7 shadow-[0_12px_32px_-16px_rgba(24,58,44,0.12)] relative">
+            <article class="bg-white border border-hairline rounded-xl p-6 sm:p-7 shadow-[0_12px_32px_-16px_rgba(11,30,59,0.14)] relative">
               <!-- Cabecera de documento -->
               <div class="flex items-center justify-between gap-2 pb-4 border-b border-hairline">
                 <span class="font-mono text-[11px] tracking-wider uppercase text-terracotta">Extracto de muestra · Supuesto #14</span>
-                <span class="font-mono text-[11px] text-olive bg-surface px-2 py-0.5 rounded">3.º ESO</span>
+                <span class="font-mono text-[11px] text-slate bg-surface px-2 py-0.5 rounded">3.º ESO</span>
               </div>
 
               <!-- Título del documento -->
@@ -176,8 +221,8 @@
               </h2>
 
               <!-- Cuerpo con anotaciones editoriales laterales -->
-              <div class="mt-4 space-y-4 text-sm text-olive leading-relaxed">
-                <div class="pl-3.5 border-l-2 border-forest/30">
+              <div class="mt-4 space-y-4 text-sm text-slate leading-relaxed">
+                <div class="pl-3.5 border-l-2 border-navy/30">
                   <p class="text-ink font-medium text-xs font-mono uppercase tracking-wide mb-1">1. Contextualización y reto</p>
                   <p>
                     Grupo heterogéneo de 28 alumnos en pista cubierta. Incluye un alumno con esguince de tobillo (reposo de impacto 14 días) y dos alumnas con baja percepción de autoeficacia motriz.
@@ -188,10 +233,10 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                   <div class="bg-paper border border-hairline rounded-lg p-3">
                     <span class="block font-mono text-[10px] uppercase tracking-wider text-terracotta mb-1">Nota normativa</span>
-                    <p class="text-xs text-ink leading-snug">Ajuste RD 217/2022: CE 3 (autorregulación y convivencia) y CE 4 (expresión corporal).</p>
+                    <p class="text-xs text-ink leading-snug">Ajuste RD 217/2022 y D. 65/2022: CE 3 (convivencia) y CE 4 (expresión corporal).</p>
                   </div>
                   <div class="bg-paper border border-hairline rounded-lg p-3">
-                    <span class="block font-mono text-[10px] uppercase tracking-wider text-forest mb-1">Adaptación real</span>
+                    <span class="block font-mono text-[10px] uppercase tracking-wider text-navy mb-1">Adaptación real</span>
                     <p class="text-xs text-ink leading-snug">Rol activo para lesión: observador de seguridad, ayudas y diseño de transiciones.</p>
                   </div>
                 </div>
@@ -199,10 +244,10 @@
 
               <!-- Pie de la hoja de muestra -->
               <div class="mt-6 pt-4 border-t border-hairline flex items-center justify-between gap-4">
-                <span class="font-mono text-[11px] text-olive">6 sesiones · Rúbrica incluida</span>
-                <button type="button" onclick="openSampleModal('supuesto')" class="inline-flex items-center gap-1.5 text-sm font-medium text-forest hover:text-forest-hover transition-colors group">
+                <span class="font-mono text-[11px] text-slate">6 sesiones · Rúbrica incluida</span>
+                <button type="button" onclick="openSampleModal('supuesto')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta hover:text-terracotta-hover transition-colors group">
                   <span>Abrir muestra completa</span>
-                  <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12" />
                     <polyline points="12 5 19 12 12 19" />
                   </svg>
@@ -216,7 +261,124 @@
     </section>
 
     <!-- =========================================================
-         SECCIÓN 01 — EL CRITERIO EDUCAFIS (LAYOUT ASIMÉTRICO)
+         SECCIÓN 01 — EL MAPA REAL DE LA OPOSICIÓN EN MADRID
+         ========================================================= -->
+    <section id="madrid" class="border-b border-hairline bg-surface/60 scroll-mt-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <div class="max-w-3xl">
+          <span class="font-mono text-xs tracking-widest uppercase text-terracotta">01 / Mapa del Examen · Comunidad de Madrid</span>
+          <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-normal text-ink leading-tight">
+            ¿Empiezas de cero? Así es la oposición de EF y esto es lo que hace distinta a Madrid.
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-slate leading-relaxed">
+            La fase de oposición de Secundaria (Cuerpo 0590, Especialidad 017) se divide en <strong>dos grandes pruebas eliminatorias</strong>. Entender el mapa completo desde el primer día evita estudiar a ciegas —y explica por qué Madrid exige una preparación específica.
+          </p>
+        </div>
+
+        <!-- Dos grandes bloques de la oposición -->
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Prueba 1 (Conocimientos + Diferencial de Madrid) -->
+          <div class="lg:col-span-7 bg-white border border-hairline rounded-xl p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-hairline">
+                <span class="font-mono text-xs uppercase tracking-wider font-semibold text-navy">Primera Prueba · Conocimientos específicos</span>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-terracotta/10 text-terracotta font-medium">Filtro principal</span>
+              </div>
+
+              <div class="mt-5 space-y-5">
+                <!-- Parte A: Tema -->
+                <div class="flex items-start gap-3.5">
+                  <span class="font-mono text-xs font-semibold text-navy bg-navy-soft px-2 py-1 rounded shrink-0 mt-0.5">1A</span>
+                  <div>
+                    <h3 class="font-serif text-xl text-ink">Desarrollo de un tema escrito (2 horas)</h3>
+                    <p class="mt-1 text-sm text-slate leading-relaxed">
+                      Eliges 1 tema entre las bolas extraídas al azar de los <strong>65 temas oficiales</strong> del BOE. El reto no es saber más que nadie, sino redactar una estructura clara y defendible en 120 minutos.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Parte B: Práctico (Destacado Madrid) -->
+                <div class="rounded-xl border border-terracotta/30 bg-paper p-5">
+                  <div class="flex items-start gap-3.5">
+                    <span class="font-mono text-xs font-semibold text-white bg-terracotta px-2 py-1 rounded shrink-0 mt-0.5">1B</span>
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="font-serif text-xl text-ink">Prueba Práctica: lo que diferencia a Madrid</h3>
+                      </div>
+                      <p class="mt-1.5 text-sm text-slate leading-relaxed">
+                        Mientras muchas comunidades se limitan a un supuesto didáctico general, <strong>Madrid marca la diferencia en dos frentes simultáneos</strong> que deciden quién pasa el corte:
+                      </p>
+                      <ul class="mt-3 space-y-2 text-sm text-ink">
+                        <li class="flex items-start gap-2.5">
+                          <span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0 mt-2"></span>
+                          <span><strong>Supuesto escrito de alto nivel técnico y biomecánico:</strong> análisis riguroso del movimiento humano, cadenas musculares, fases mecánicas y aplicación al patio.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                          <span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0 mt-2"></span>
+                          <span><strong>Pruebas físicas presenciales:</strong> exigencia real en pista y gimnasio que obliga a planificar tu entrenamiento físico a la par del estudio.</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prueba 2 (Aptitud Pedagógica) + Puente al regalo -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="bg-white border border-hairline rounded-xl p-7 sm:p-8 flex-1">
+              <div class="flex items-center justify-between gap-2 pb-4 border-b border-hairline">
+                <span class="font-mono text-xs uppercase tracking-wider font-semibold text-navy">Segunda Prueba · Aptitud pedagógica</span>
+                <span class="font-mono text-[11px] text-slate">Defensa oral</span>
+              </div>
+
+              <div class="mt-5 space-y-4">
+                <div class="flex items-start gap-3">
+                  <span class="font-mono text-xs font-semibold text-navy bg-navy-soft px-2 py-1 rounded shrink-0 mt-0.5">2A</span>
+                  <div>
+                    <h3 class="font-serif text-lg text-ink">Defensa de la Programación Didáctica</h3>
+                    <p class="mt-1 text-sm text-slate leading-relaxed">
+                      Documento propio para un curso completo de ESO o Bachillerato, anclado al <strong>Decreto 65/2022</strong> (ESO) o <strong>Decreto 64/2022</strong> (Bachillerato) de Madrid.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="font-mono text-xs font-semibold text-navy bg-navy-soft px-2 py-1 rounded shrink-0 mt-0.5">2B</span>
+                  <div>
+                    <h3 class="font-serif text-lg text-ink">Exposición de Unidad / Situación de Aprendizaje</h3>
+                    <p class="mt-1 text-sm text-slate leading-relaxed">
+                      Sorteo entre tus unidades programadas y exposición oral ante tribunal demostrando dominio real del patio y evaluación competencial.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tarjeta puente directo hacia el formulario -->
+            <div class="bg-navy text-paper rounded-xl p-6 sm:p-7 border border-navy">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-terracotta font-semibold">Empieza por la prueba clave</span>
+              <h3 class="mt-2 font-serif text-2xl text-white leading-snug">
+                Descubre cómo se resuelve un supuesto biomecánico real de Madrid.
+              </h3>
+              <p class="mt-2 text-sm text-paper/80 leading-relaxed">
+                Al unirte a la newsletter te enviamos gratis el <strong>PDF resuelto del supuesto de La Marcha</strong> para que veas el nivel técnico exacto que espera el tribunal.
+              </p>
+              <a href="#newsletter" class="mt-5 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-hover transition-colors">
+                <span>Quiero el supuesto gratis</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 02 — EL CRITERIO EDUCAFIS (LAYOUT ASIMÉTRICO)
          ========================================================= -->
     <section id="enfoque" class="border-b border-hairline scroll-mt-20">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
@@ -224,11 +386,11 @@
 
           <!-- Columna izquierda fija en escritorio -->
           <div class="lg:col-span-4 lg:sticky lg:top-28">
-            <span class="font-mono text-xs tracking-widest uppercase text-terracotta">01 / El Criterio</span>
+            <span class="font-mono text-xs tracking-widest uppercase text-terracotta">02 / El Criterio</span>
             <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-normal text-ink leading-tight">
               Cómo preparamos sin vender humo.
             </h2>
-            <p class="mt-4 text-sm sm:text-base text-olive leading-relaxed">
+            <p class="mt-4 text-sm sm:text-base text-slate leading-relaxed">
               Un tribunal corrige decenas de exámenes en pocos días. La diferencia no está en memorizar páginas infinitas, sino en demostrar orden mental, dominio real del patio y precisión normativa.
             </p>
           </div>
@@ -236,30 +398,30 @@
           <!-- Columna derecha: 3 principios con separadores de 1px -->
           <div class="lg:col-span-8 divide-y divide-hairline border-t border-b border-hairline">
             <div class="py-8 sm:py-9 grid grid-cols-1 sm:grid-cols-12 gap-4 items-baseline">
-              <div class="sm:col-span-2 font-mono text-sm text-terracotta">01.1</div>
+              <div class="sm:col-span-2 font-mono text-sm text-terracotta">02.1</div>
               <div class="sm:col-span-10">
                 <h3 class="font-serif text-2xl text-ink">Temas para escribir en 2 horas, no enciclopedias imposibles.</h3>
-                <p class="mt-3 text-sm sm:text-base text-olive leading-relaxed">
+                <p class="mt-3 text-sm sm:text-base text-slate leading-relaxed">
                   Un tema de 22 páginas solo genera frustración cuando tienes 120 minutos de reloj. Estructuramos cada tema con extensión realista (8–10 caras manuscritas), hilo conductor limpio, autores vigentes y cierre didáctico conectado a Secundaria y Bachillerato.
                 </p>
               </div>
             </div>
 
             <div class="py-8 sm:py-9 grid grid-cols-1 sm:grid-cols-12 gap-4 items-baseline">
-              <div class="sm:col-span-2 font-mono text-sm text-terracotta">01.2</div>
+              <div class="sm:col-span-2 font-mono text-sm text-terracotta">02.2</div>
               <div class="sm:col-span-10">
                 <h3 class="font-serif text-2xl text-ink">Supuestos prácticos con pies en el patio y base normativa.</h3>
-                <p class="mt-3 text-sm sm:text-base text-olive leading-relaxed">
-                  Nada de recetas genéricas copiadas y pegadas. Resolvemos casos reales de centro: alumnado lesionado, instalaciones limitadas, grupos desmotivados, coeducación y evaluación competencial alineada con el RD 217/2022 y RD 243/2022.
+                <p class="mt-3 text-sm sm:text-base text-slate leading-relaxed">
+                  Nada de recetas genéricas copiadas y pegadas. Resolvemos casos reales de centro: alumnado lesionado, instalaciones limitadas, grupos desmotivados, coeducación y evaluación competencial alineada con el RD 217/2022, RD 243/2022 y los decretos de la Comunidad de Madrid.
                 </p>
               </div>
             </div>
 
             <div class="py-8 sm:py-9 grid grid-cols-1 sm:grid-cols-12 gap-4 items-baseline">
-              <div class="sm:col-span-2 font-mono text-sm text-terracotta">01.3</div>
+              <div class="sm:col-span-2 font-mono text-sm text-terracotta">02.3</div>
               <div class="sm:col-span-10">
                 <h3 class="font-serif text-2xl text-ink">Biomecánica y fisiología explicadas con rigor científico actual.</h3>
-                <p class="mt-3 text-sm sm:text-base text-olive leading-relaxed">
+                <p class="mt-3 text-sm sm:text-base text-slate leading-relaxed">
                   Dejamos atrás mitos obsoletos de los años noventa. Traducimos la fisiología del esfuerzo, el control motor y el análisis mecánico del movimiento a criterios claros que puedes defender ante un tribunal y aplicar al día siguiente en clase.
                 </p>
               </div>
@@ -271,22 +433,22 @@
     </section>
 
     <!-- =========================================================
-         SECCIÓN 02 — BUSCADOR INTERACTIVO DEL TEMARIO (65 TEMAS)
+         SECCIÓN 03 — BUSCADOR INTERACTIVO DEL TEMARIO (65 TEMAS)
          ========================================================= -->
-    <section id="temario" class="border-b border-hairline bg-surface/50 scroll-mt-20">
+    <section id="temario" class="border-b border-hairline bg-surface/60 scroll-mt-20">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
         <!-- Cabecera de sección -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-hairline">
           <div class="max-w-2xl">
-            <span class="font-mono text-xs tracking-widest uppercase text-terracotta">02 / Temario Oficial BOE</span>
+            <span class="font-mono text-xs tracking-widest uppercase text-terracotta">03 / Temario Oficial BOE</span>
             <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-normal text-ink leading-tight">
               Los 65 temas de Educación Física de Secundaria.
             </h2>
-            <p class="mt-3 text-sm sm:text-base text-olive">
+            <p class="mt-3 text-sm sm:text-base text-slate">
               Busca por número o palabra clave, filtra por bloque temático y pulsa en cualquier tema para consultar la estructura de estudio recomendada.
             </p>
           </div>
-          <div class="font-mono text-xs text-olive bg-white border border-hairline px-3.5 py-2 rounded-lg self-start md:self-auto">
+          <div class="font-mono text-xs text-slate bg-white border border-hairline px-3.5 py-2 rounded-lg self-start md:self-auto">
             <span id="syllabus-counter">Mostrando 12 de 65 temas</span>
           </div>
         </div>
@@ -295,15 +457,15 @@
         <div class="mt-8 space-y-4">
           <div class="relative max-w-xl">
             <label for="syllabus-search" class="sr-only">Buscar tema por número o palabra clave</label>
-            <svg class="w-4 h-4 text-olive absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="w-4 h-4 text-slate absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
             <input
               id="syllabus-search"
               type="search"
-              placeholder="Buscar por número (ej. 14) o palabra (ej. fuerza, biomecánica, LOMLOE)..."
-              class="w-full pl-11 pr-4 py-3 rounded-lg bg-white border border-hairline text-sm text-ink placeholder:text-olive/70 focus:outline-none focus:border-forest transition-colors"
+              placeholder="Buscar por número (ej. 24) o palabra (ej. fuerza, biomecánica, evaluación)..."
+              class="w-full pl-11 pr-4 py-3 rounded-lg bg-white border border-hairline text-sm text-ink placeholder:text-slate/70 focus:outline-none focus:border-navy transition-colors"
             />
           </div>
 
@@ -321,17 +483,17 @@
         <!-- Estado vacío -->
         <div id="syllabus-empty" class="hidden mt-8 bg-white border border-hairline rounded-xl p-10 text-center">
           <p class="font-serif text-xl text-ink">No hay temas que coincidan con esa búsqueda.</p>
-          <p class="mt-1 text-sm text-olive">Prueba con otro término (por ejemplo: resistencia, juego, evaluación o salud).</p>
-          <button type="button" onclick="resetSyllabusFilters()" class="mt-4 px-4 py-2 rounded-lg border border-hairline text-sm font-medium text-forest hover:border-forest transition-colors">
+          <p class="mt-1 text-sm text-slate">Prueba con otro término (por ejemplo: resistencia, juego, evaluación o salud).</p>
+          <button type="button" onclick="resetSyllabusFilters()" class="mt-4 px-4 py-2 rounded-lg border border-hairline text-sm font-medium text-navy hover:border-navy transition-colors">
             Restablecer filtros
           </button>
         </div>
 
         <!-- Botón expandir / contraer -->
         <div id="syllabus-toggle-wrap" class="mt-6 flex justify-center">
-          <button id="syllabus-toggle-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-hairline bg-white text-sm font-medium text-ink hover:border-forest transition-colors">
+          <button id="syllabus-toggle-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-hairline bg-white text-sm font-medium text-ink hover:border-navy transition-colors">
             <span id="syllabus-toggle-text">Ver los 65 temas completos</span>
-            <svg class="w-4 h-4 text-olive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="w-4 h-4 text-slate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 12 15 18 9" />
             </svg>
           </button>
@@ -340,54 +502,54 @@
     </section>
 
     <!-- =========================================================
-         SECCIÓN 03 — MUESTRAS ABIERTAS DE TRABAJO
+         SECCIÓN 04 — MUESTRAS ABIERTAS DE TRABAJO
          ========================================================= -->
     <section id="muestras" class="border-b border-hairline scroll-mt-20">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
         <div class="max-w-2xl">
-          <span class="font-mono text-xs tracking-widest uppercase text-terracotta">03 / Muestras Abiertas</span>
+          <span class="font-mono text-xs tracking-widest uppercase text-terracotta">04 / Muestras Abiertas</span>
           <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-normal text-ink leading-tight">
             Comprueba el nivel antes de decidir nada.
           </h2>
-          <p class="mt-3 text-sm sm:text-base text-olive leading-relaxed">
-            Preferimos que juzgues por el trabajo real y no por promesas. Dos piezas completas abiertas para que veas nuestra forma de estructurar supuestos y analizar el movimiento.
+          <p class="mt-3 text-sm sm:text-base text-slate leading-relaxed">
+            Preferimos que juzgues por el trabajo real y no por promesas. Dos piezas completas abiertas aquí mismo —y el supuesto completo de <strong>La Marcha</strong> en PDF gratis al final de la página.
           </p>
         </div>
 
         <!-- Cuadrícula asimétrica editorial (7 cols / 5 cols) -->
         <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6">
           <!-- Muestra A -->
-          <article class="lg:col-span-7 bg-white border border-hairline rounded-xl p-7 sm:p-9 flex flex-col justify-between hover:border-forest/60 transition-colors">
+          <article class="lg:col-span-7 bg-white border border-hairline rounded-xl p-7 sm:p-9 flex flex-col justify-between hover:border-navy/50 transition-colors">
             <div>
               <div class="flex items-center justify-between gap-3">
                 <span class="font-mono text-[11px] uppercase tracking-wider text-terracotta">Muestra A · Supuesto Didáctico</span>
-                <span class="font-mono text-[11px] text-olive">3.º ESO · LOMLOE</span>
+                <span class="font-mono text-[11px] text-slate">3.º ESO · LOMLOE</span>
               </div>
               <h3 class="mt-4 font-serif text-2xl sm:text-3xl text-ink leading-snug">
                 Situación de Aprendizaje de Acrosport e inclusión
               </h3>
-              <p class="mt-3 text-sm sm:text-base text-olive leading-relaxed">
+              <p class="mt-3 text-sm sm:text-base text-slate leading-relaxed">
                 Resolución estructurada de un caso real con 28 alumnos, integración activa de alumnado con esguince de tobillo, progresión de seguridad en 6 sesiones y rúbrica competencial lista para defender ante tribunal.
               </p>
-              <ul class="mt-5 space-y-2 text-xs sm:text-sm text-olive font-mono">
+              <ul class="mt-5 space-y-2 text-xs sm:text-sm text-slate font-mono">
                 <li class="flex items-center gap-2">
-                  <span class="w-1 h-1 rounded-full bg-forest"></span>
-                  Justificación normativa (RD 217/2022)
+                  <span class="w-1.5 h-1.5 rounded-full bg-navy"></span>
+                  Justificación normativa (RD 217/2022 y D. 65/2022)
                 </li>
                 <li class="flex items-center gap-2">
-                  <span class="w-1 h-1 rounded-full bg-forest"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-navy"></span>
                   Adaptación DUA sin apartar al alumno lesionado
                 </li>
                 <li class="flex items-center gap-2">
-                  <span class="w-1 h-1 rounded-full bg-forest"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-navy"></span>
                   Instrumento de evaluación y criterios de calificación
                 </li>
               </ul>
             </div>
             <div class="mt-8 pt-5 border-t border-hairline">
-              <button type="button" onclick="openSampleModal('supuesto')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-forest text-paper text-sm font-medium hover:bg-forest-hover transition-colors">
+              <button type="button" onclick="openSampleModal('supuesto')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-navy text-white text-sm font-medium hover:bg-navy-hover transition-colors">
                 <span>Leer supuesto completo</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
                 </svg>
@@ -396,33 +558,33 @@
           </article>
 
           <!-- Muestra B -->
-          <article class="lg:col-span-5 bg-surface border border-hairline rounded-xl p-7 sm:p-9 flex flex-col justify-between hover:border-forest/60 transition-colors">
+          <article class="lg:col-span-5 bg-surface border border-hairline rounded-xl p-7 sm:p-9 flex flex-col justify-between hover:border-navy/50 transition-colors">
             <div>
               <div class="flex items-center justify-between gap-3">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-forest">Muestra B · Biomecánica</span>
-                <span class="font-mono text-[11px] text-olive">Prevención</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-navy font-medium">Muestra B · Biomecánica</span>
+                <span class="font-mono text-[11px] text-slate">Prevención</span>
               </div>
               <h3 class="mt-4 font-serif text-2xl sm:text-3xl text-ink leading-snug">
                 Mecánica del salto y recepción en Secundaria
               </h3>
-              <p class="mt-3 text-sm sm:text-base text-olive leading-relaxed">
+              <p class="mt-3 text-sm sm:text-base text-slate leading-relaxed">
                 Ficha técnica aplicada al patio: fases cinemáticas del salto vertical, detección visual del valgo dinámico de rodilla en la recepción y progresión metodológica para prevenir lesiones.
               </p>
-              <div class="mt-5 p-4 rounded-lg bg-paper border border-hairline font-mono text-xs text-olive space-y-1.5">
+              <div class="mt-5 p-4 rounded-lg bg-paper border border-hairline font-mono text-xs text-slate space-y-1.5">
                 <div class="flex justify-between">
                   <span>Foco mecánico</span>
-                  <span class="text-ink">Triple flexión / LCA</span>
+                  <span class="text-ink font-medium">Triple flexión / LCA</span>
                 </div>
                 <div class="flex justify-between">
                   <span>Aplicación</span>
-                  <span class="text-ink">Temas 21, 24 y Práctico</span>
+                  <span class="text-ink font-medium">Temas 21, 24 y Práctico</span>
                 </div>
               </div>
             </div>
             <div class="mt-8 pt-5 border-t border-hairline">
-              <button type="button" onclick="openSampleModal('biomecanica')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-ink/20 bg-white text-ink text-sm font-medium hover:border-forest transition-colors">
+              <button type="button" onclick="openSampleModal('biomecanica')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-navy/25 bg-white text-ink text-sm font-medium hover:border-navy transition-colors">
                 <span>Abrir ficha biomecánica</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
                 </svg>
@@ -434,16 +596,16 @@
     </section>
 
     <!-- =========================================================
-         SECCIÓN 04 — ECOSISTEMA EN CONSTRUCCIÓN (TRANSPARENCIA)
+         SECCIÓN 05 — ECOSISTEMA EN CONSTRUCCIÓN (TRANSPARENCIA)
          ========================================================= -->
     <section id="ecosistema" class="border-b border-hairline scroll-mt-20">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
         <div class="max-w-2xl">
-          <span class="font-mono text-xs tracking-widest uppercase text-terracotta">04 / Ecosistema en construcción</span>
+          <span class="font-mono text-xs tracking-widest uppercase text-terracotta">05 / Ecosistema en construcción</span>
           <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-normal text-ink leading-tight">
             Lo que estamos construyendo detrás de esta portada.
           </h2>
-          <p class="mt-3 text-sm sm:text-base text-olive leading-relaxed">
+          <p class="mt-3 text-sm sm:text-base text-slate leading-relaxed">
             Sin botones falsos ni promesas vacías: EducaFis crece paso a paso. Primero contenido abierto y newsletter; después, dos herramientas propias en desarrollo activo.
           </p>
         </div>
@@ -453,42 +615,41 @@
           <div class="border border-hairline rounded-xl bg-white p-7 sm:p-8 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs uppercase tracking-wider text-forest font-medium">Campus EducaFis</span>
-                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-surface text-olive border border-hairline">En preparación</span>
+                <span class="font-mono text-xs uppercase tracking-wider text-navy font-semibold">Campus EducaFis</span>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-surface text-slate border border-hairline">En preparación</span>
               </div>
               <h3 class="mt-3 font-serif text-2xl text-ink">Espacio de estudio ordenado por convocatoria</h3>
-              <p class="mt-2.5 text-sm text-olive leading-relaxed">
+              <p class="mt-2.5 text-sm text-slate leading-relaxed">
                 Un área privada limpia, sin distracciones ni foros caóticos, diseñada para llevar tu ruta de los 65 temas, recibir correcciones anotadas de supuestos y preparar la defensa oral.
               </p>
 
-              <!-- Esquema visual limpio (maqueta editorial, sin login falso) -->
               <div class="mt-6 rounded-lg border border-hairline bg-paper p-4 space-y-3" aria-label="Vista esquemática del futuro Campus">
-                <div class="flex items-center justify-between text-xs font-mono text-olive border-b border-hairline pb-2.5">
-                  <span>Ruta de preparación · 017</span>
-                  <span class="text-forest">Progreso por bloques</span>
+                <div class="flex items-center justify-between text-xs font-mono text-slate border-b border-hairline pb-2.5">
+                  <span>Ruta de preparación · 017 Madrid</span>
+                  <span class="text-navy font-medium">Progreso por bloques</span>
                 </div>
                 <div class="space-y-2">
                   <div class="flex items-center justify-between text-xs">
                     <span class="text-ink font-medium">Temario redactable (2 h)</span>
-                    <span class="font-mono text-olive">65 temas</span>
+                    <span class="font-mono text-slate">65 temas</span>
                   </div>
                   <div class="w-full h-1.5 bg-hairline rounded-full overflow-hidden">
-                    <div class="w-2/3 h-full bg-forest rounded-full"></div>
+                    <div class="w-2/3 h-full bg-terracotta rounded-full"></div>
                   </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2.5 pt-1 text-xs">
                   <div class="bg-white border border-hairline rounded-md p-2.5">
                     <span class="block font-mono text-[10px] text-terracotta uppercase">Práctico</span>
-                    <span class="text-ink font-medium">Supuestos corregidos</span>
+                    <span class="text-ink font-medium">Supuestos biomecánicos</span>
                   </div>
                   <div class="bg-white border border-hairline rounded-md p-2.5">
-                    <span class="block font-mono text-[10px] text-forest uppercase">Tribunal</span>
+                    <span class="block font-mono text-[10px] text-navy uppercase">Tribunal</span>
                     <span class="text-ink font-medium">Simulacros orales</span>
                   </div>
                 </div>
               </div>
             </div>
-            <p class="mt-5 font-mono text-xs text-olive">
+            <p class="mt-5 font-mono text-xs text-slate">
               Aviso prioritario de apertura a través de la newsletter.
             </p>
           </div>
@@ -497,31 +658,30 @@
           <div class="border border-hairline rounded-xl bg-white p-7 sm:p-8 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs uppercase tracking-wider text-forest font-medium">Herramienta pATio</span>
-                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-forest-soft text-forest border border-forest/15">En uso real</span>
+                <span class="font-mono text-xs uppercase tracking-wider text-navy font-semibold">Herramienta pATio</span>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-navy-soft text-navy border border-navy/15 font-medium">En uso real</span>
               </div>
               <h3 class="mt-3 font-serif text-2xl text-ink">Cuaderno de pista para docentes de EF</h3>
-              <p class="mt-2.5 text-sm text-olive leading-relaxed">
+              <p class="mt-2.5 text-sm text-slate leading-relaxed">
                 Aplicación web propia pensada para iPad en el patio, 100 % local y sin conexión: evaluación diaria ultracompacta, rúbricas por criterios, registro de lesiones y generación de informes de aula.
               </p>
 
-              <!-- Lista de capacidades técnicas -->
-              <div class="mt-6 rounded-lg border border-hairline bg-paper p-4 space-y-2.5 text-xs sm:text-sm text-olive">
+              <div class="mt-6 rounded-lg border border-hairline bg-paper p-4 space-y-2.5 text-xs sm:text-sm text-slate">
                 <div class="flex items-start gap-2.5">
-                  <svg class="w-4 h-4 text-forest shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <svg class="w-4 h-4 text-terracotta shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
                   <span><strong class="text-ink font-medium">Privacidad local:</strong> los datos del alumnado nunca salen de tu dispositivo.</span>
                 </div>
                 <div class="flex items-start gap-2.5">
-                  <svg class="w-4 h-4 text-forest shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <svg class="w-4 h-4 text-terracotta shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
                   <span><strong class="text-ink font-medium">Rúbricas y medias reales:</strong> ponderaciones flexibles y calificaciones adaptadas para lesionados.</span>
                 </div>
                 <div class="flex items-start gap-2.5">
-                  <svg class="w-4 h-4 text-forest shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <svg class="w-4 h-4 text-terracotta shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
                   <span><strong class="text-ink font-medium">Pensada para la defensa:</strong> un recurso diferencial para mostrar en tu programación didáctica.</span>
                 </div>
               </div>
             </div>
-            <p class="mt-5 font-mono text-xs text-olive">
+            <p class="mt-5 font-mono text-xs text-slate">
               Desarrollada por EducaFis para uso docente real en Secundaria.
             </p>
           </div>
@@ -530,77 +690,174 @@
     </section>
 
     <!-- =========================================================
-         SECCIÓN 05 — NEWSLETTER SEMANAL (RGPD ESTRICTO + BREVO)
+         SECCIÓN 06 — DESCARGA SUPUESTO LA MARCHA + NEWSLETTER (BREVO REAL)
          ========================================================= -->
-    <section id="newsletter" class="bg-forest text-paper scroll-mt-20">
+    <section id="newsletter" class="bg-navy text-paper scroll-mt-20">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
-          <!-- Texto -->
+          <!-- Columna izquierda: Por qué descargar el supuesto -->
           <div class="lg:col-span-6">
-            <span class="font-mono text-xs tracking-widest uppercase text-paper/70">05 / Newsletter Semanal</span>
-            <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-normal text-paper leading-tight">
-              Un correo a la semana con criterio real de oposición.
+            <span class="font-mono text-xs tracking-widest uppercase text-terracotta font-semibold">06 / Recurso Gratuito + Newsletter</span>
+            <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-normal text-white leading-tight">
+              Descarga gratis el supuesto biomecánico de La Marcha.
             </h2>
             <p class="mt-4 text-sm sm:text-base text-paper/80 leading-relaxed">
-              Cada semana compartimos un análisis concreto: un error habitual en supuestos prácticos, cómo enfocar un tema clave o novedades curriculares de Educación Física. Sin cadenas diarias ni ventas agresivas.
+              La prueba práctica escrita es el mayor filtro de las oposiciones de Educación Física en Madrid. Déjame tu correo y te envío al instante el <strong>PDF resuelto del supuesto de La Marcha</strong>, además de apuntes semanales con criterio real de tribunal.
             </p>
+
+            <ul class="mt-6 space-y-2.5 text-sm text-paper/85">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-terracotta shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Fases de apoyo y oscilación analizadas con rigor biomecánico.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-terracotta shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Estructura exacta para redactar y defender en el práctico de Madrid.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-terracotta shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Un único correo útil a la semana. Cero spam y baja en un clic.</span>
+              </li>
+            </ul>
           </div>
 
-          <!-- Formulario -->
+          <!-- Columna derecha: Formulario REAL conectado a Brevo -->
           <div class="lg:col-span-6">
-            <!-- CONEXIÓN BREVO: sustituye action="" y el manejo en JS cuando actives tu lista en Brevo -->
-            <form id="newsletter-form" class="bg-paper/5 border border-paper/15 rounded-xl p-6 sm:p-8 space-y-4" novalidate>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="nl-name" class="block font-mono text-xs uppercase tracking-wider text-paper/80 mb-1.5">Nombre (opcional)</label>
-                  <input
-                    id="nl-name"
-                    name="FIRSTNAME"
-                    type="text"
-                    autocomplete="given-name"
-                    placeholder="Tu nombre"
-                    class="w-full px-4 py-3 rounded-lg bg-paper text-ink text-sm placeholder:text-olive/70 focus:outline-none focus:ring-2 focus:ring-terracotta"
-                  />
-                </div>
-                <div>
-                  <label for="nl-email" class="block font-mono text-xs uppercase tracking-wider text-paper/80 mb-1.5">Correo electrónico *</label>
-                  <input
-                    id="nl-email"
-                    name="EMAIL"
-                    type="email"
-                    required
-                    autocomplete="email"
-                    placeholder="nombre@ejemplo.com"
-                    class="w-full px-4 py-3 rounded-lg bg-paper text-ink text-sm placeholder:text-olive/70 focus:outline-none focus:ring-2 focus:ring-terracotta"
-                  />
-                </div>
-              </div>
+            <div id="sib-form-container" class="sib-form-container bg-paper text-ink rounded-xl p-6 sm:p-8 border border-hairline shadow-xl">
 
-              <!-- Casilla RGPD obligatoria SIN premarcar -->
-              <div class="pt-1 flex items-start gap-3">
-                <input
-                  id="nl-rgpd"
-                  type="checkbox"
-                  required
-                  class="mt-1 w-4 h-4 rounded border-paper/40 text-terracotta focus:ring-terracotta cursor-pointer shrink-0"
-                />
-                <label for="nl-rgpd" class="text-xs text-paper/85 leading-relaxed cursor-pointer">
-                  Acepto la <button type="button" onclick="openLegalModal('privacidad')" class="underline underline-offset-2 text-paper hover:text-paper/80">Política de Privacidad</button> para recibir la newsletter de EducaFis. Cero spam y baja en un clic.
-                </label>
-              </div>
-
-              <!-- Mensaje de validación / confirmación -->
-              <div id="nl-feedback" class="hidden rounded-lg px-4 py-3 text-xs sm:text-sm" role="status" aria-live="polite"></div>
-
-              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-paper text-forest font-semibold text-sm hover:bg-surface transition-colors">
-                <span>Suscribirme gratis</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
+              <!-- Mensaje de error Brevo -->
+              <div id="error-message" role="alert" aria-atomic="true" class="sib-form-message-panel mb-5 items-start gap-3 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900">
+                <svg class="w-5 h-5 shrink-0 mt-0.5 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
                 </svg>
-              </button>
-            </form>
+                <span class="sib-form-message-panel__inner-text">
+                  No hemos podido validar tu suscripción. Revisa el correo e inténtalo de nuevo.
+                </span>
+              </div>
+
+              <!-- Mensaje de éxito Brevo -->
+              <div id="success-message" role="status" aria-atomic="true" class="sib-form-message-panel mb-5 items-start gap-3 rounded-lg border border-emerald-300 bg-emerald-50 px-4 py-3.5 text-sm text-emerald-950 font-medium">
+                <svg class="w-5 h-5 shrink-0 mt-0.5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+                <span class="sib-form-message-panel__inner-text">
+                  ¡Casi listo! Revisa tu correo (y Promociones o Spam) y pulsa el enlace de confirmación para recibir la guía.
+                </span>
+              </div>
+
+              <div id="sib-container">
+                <div class="mb-5">
+                  <p class="font-mono text-[11px] uppercase tracking-wider text-terracotta font-semibold">Envío inmediato por correo</p>
+                  <h3 class="mt-1 font-serif text-2xl text-ink">Supuesto biomecánico: La Marcha 🚶‍➡️</h3>
+                </div>
+
+                <form
+                  id="sib-form"
+                  method="POST"
+                  action="https://aaa1d540.sibforms.com/serve/MUIFAPTsyR-lnRFVNWf3lDJiuc8_1YXELUu78cPxcCrMvJpBZVV70JNPGMDtTWbW7IpOaZ3OoMUDWZXoE84tuo0bBsC-7KLwGykI-_jxQJYLnNUINE7uljv0ORa6DzZKR1Jn80TUokJ2YJl5a_qisltNXwL3WXeJ0Vc67J_FOJx71IRr0Em75jjPN5I4j6Wir8uqi9as2ZVlKa8vdQ=="
+                  data-type="subscription"
+                  class="space-y-4"
+                >
+                  <!-- Campo Nombre (opcional) -->
+                  <div class="sib-input sib-form-block">
+                    <div class="form__entry entry_block">
+                      <div class="form__label-row">
+                        <label for="NOMBRE" class="entry__label block font-mono text-xs uppercase tracking-wider text-ink font-medium mb-1.5">
+                          Tu nombre <span class="text-slate font-normal normal-case">(opcional)</span>
+                        </label>
+                        <div class="entry__field">
+                          <input
+                            id="NOMBRE"
+                            name="NOMBRE"
+                            type="text"
+                            maxlength="200"
+                            autocomplete="given-name"
+                            class="input w-full px-4 py-3 rounded-lg bg-white border border-hairline text-sm text-ink focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/15 transition-colors"
+                          />
+                        </div>
+                      </div>
+                      <div class="entry__error entry__error--primary mt-1.5 text-xs text-red-700 font-medium"></div>
+                    </div>
+                  </div>
+
+                  <!-- Campo Email (obligatorio) -->
+                  <div class="sib-input sib-form-block">
+                    <div class="form__entry entry_block">
+                      <div class="form__label-row">
+                        <label for="EMAIL" data-required="*" class="entry__label block font-mono text-xs uppercase tracking-wider text-ink font-medium mb-1.5">
+                          Tu correo electrónico <span class="text-terracotta">*</span>
+                        </label>
+                        <div class="entry__field">
+                          <input
+                            id="EMAIL"
+                            name="EMAIL"
+                            type="email"
+                            autocomplete="email"
+                            data-required="true"
+                            required
+                            class="input w-full px-4 py-3 rounded-lg bg-white border border-hairline text-sm text-ink focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/15 transition-colors"
+                          />
+                        </div>
+                      </div>
+                      <div class="entry__error entry__error--primary mt-1.5 text-xs text-red-700 font-medium"></div>
+                    </div>
+                  </div>
+
+                  <!-- Casilla RGPD obligatoria SIN premarcar -->
+                  <div class="sib-optin sib-form-block pt-1" data-required="true">
+                    <div class="form__entry entry_mcq">
+                      <div class="form__label-row">
+                        <div class="entry__choice">
+                          <label for="OPT_IN" class="flex items-start gap-3 cursor-pointer">
+                            <input
+                              type="checkbox"
+                              id="OPT_IN"
+                              name="OPT_IN"
+                              value="1"
+                              required
+                              class="input_replaced mt-1 w-4 h-4 rounded border-hairline accent-terracotta cursor-pointer shrink-0"
+                            />
+                            <span class="text-xs text-slate leading-relaxed">
+                              Acepto recibir la guía gratuita de La Marcha y correos de EducaFis, y confirmo que he leído la
+                              <button type="button" onclick="openLegalModal('privacidad')" class="underline underline-offset-2 text-ink font-medium hover:text-terracotta transition-colors">Política de Privacidad</button>.<span class="text-terracotta"> *</span>
+                            </span>
+                          </label>
+                        </div>
+                      </div>
+                      <div class="entry__error entry__error--primary mt-1.5 text-xs text-red-700 font-medium"></div>
+                    </div>
+                  </div>
+
+                  <!-- Botón envío -->
+                  <div class="sib-form-block pt-1">
+                    <button
+                      form="sib-form"
+                      type="submit"
+                      class="sib-form-block__button sib-form-block__button-with-loader w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-terracotta text-white font-semibold text-sm sm:text-base hover:bg-terracotta-hover transition-colors cursor-pointer"
+                    >
+                      <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">
+                        <path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z" />
+                      </svg>
+                      <span>Recibir la guía gratis</span>
+                    </button>
+                  </div>
+
+                  <!-- Aviso legal compacto de Brevo -->
+                  <p class="pt-1 text-[11px] leading-relaxed text-slate/85">
+                    Gestionamos los envíos con Brevo (Unión Europea) siguiendo el RGPD. Puedes darte de baja en un clic cuando quieras. Consulta la
+                    <a href="https://www.brevo.com/es/legal/privacypolicy/" target="_blank" rel="nofollow noopener" class="underline underline-offset-2 hover:text-ink transition-colors">política de privacidad de Brevo</a>.
+                  </p>
+
+                  <!-- Campos técnicos ocultos de Brevo -->
+                  <input type="text" name="email_address_check" value="" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                  <input type="hidden" name="locale" value="es" />
+                </form>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -616,14 +873,14 @@
       <div>
         <div class="flex items-center gap-2.5">
           <span class="font-serif text-lg font-medium text-ink">EducaFis</span>
-          <span class="font-mono text-xs text-olive">· educafis.es</span>
+          <span class="font-mono text-xs text-slate">· educafis.es</span>
         </div>
-        <p class="mt-1 text-xs text-olive">
-          Preparación de oposiciones de Educación Física de Secundaria (Especialidad 017 · España).
+        <p class="mt-1 text-xs text-slate">
+          Preparación de oposiciones de Educación Física de Secundaria (Especialidad 017 · Comunidad de Madrid).
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-olive">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate">
         <button type="button" onclick="openLegalModal('aviso')" class="hover:text-ink underline-offset-4 hover:underline transition-colors">Aviso Legal</button>
         <button type="button" onclick="openLegalModal('privacidad')" class="hover:text-ink underline-offset-4 hover:underline transition-colors">Política de Privacidad</button>
         <button type="button" onclick="openLegalModal('cookies')" class="hover:text-ink underline-offset-4 hover:underline transition-colors">Política de Cookies</button>
@@ -634,7 +891,7 @@
   <!-- =========================================================
        MODAL UNIVERSAL REUTILIZABLE (TEMAS, MUESTRAS Y LEGALES)
        ========================================================= -->
-  <div id="app-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ink/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div id="app-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-navy/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="bg-paper border border-hairline rounded-xl w-full max-w-3xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
       <!-- Cabecera modal -->
       <div class="px-6 py-4 bg-white border-b border-hairline flex items-start justify-between gap-4">
@@ -642,7 +899,7 @@
           <span id="modal-kicker" class="block font-mono text-[11px] uppercase tracking-wider text-terracotta"></span>
           <h3 id="modal-title" class="mt-0.5 font-serif text-xl sm:text-2xl text-ink leading-snug"></h3>
         </div>
-        <button type="button" onclick="closeModal()" class="p-2 rounded-lg border border-hairline text-olive hover:text-ink hover:border-forest transition-colors shrink-0" aria-label="Cerrar ventana">
+        <button type="button" onclick="closeModal()" class="p-2 rounded-lg border border-hairline text-slate hover:text-ink hover:border-navy transition-colors shrink-0" aria-label="Cerrar ventana">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
             <line x1="6" y1="6" x2="18" y2="18" />
             <line x1="18" y1="6" x2="6" y2="18" />
@@ -651,13 +908,13 @@
       </div>
 
       <!-- Cuerpo modal desplazable -->
-      <div id="modal-body" class="px-6 py-6 overflow-y-auto text-sm sm:text-base text-olive leading-relaxed space-y-5">
+      <div id="modal-body" class="px-6 py-6 overflow-y-auto text-sm sm:text-base text-slate leading-relaxed space-y-5">
         <!-- Contenido inyectado dinámicamente -->
       </div>
 
       <!-- Pie modal -->
       <div class="px-6 py-3.5 bg-white border-t border-hairline flex items-center justify-end">
-        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-forest text-paper text-sm font-medium hover:bg-forest-hover transition-colors">
+        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-navy text-white text-sm font-medium hover:bg-navy-hover transition-colors">
           Cerrar
         </button>
       </div>
@@ -665,7 +922,31 @@
   </div>
 
   <!-- =========================================================
-       LÓGICA JAVASCRIPT (TEMARIO 65 TEMAS, MODALES, NEWSLETTER)
+       SCRIPTS DE VALIDACIÓN DE BREVO
+       ========================================================= -->
+  <script>
+    window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';
+    window.LOCALE = 'es';
+    window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = 'Comprueba que tu dirección de correo esté bien escrita e inténtalo de nuevo.';
+    window.REQUIRED_ERROR_MESSAGE = 'Este campo es obligatorio.';
+    window.GENERIC_INVALID_MESSAGE = 'La información introducida no es válida. Revísala e inténtalo de nuevo.';
+    window.INVALID_NUMBER = 'Introduce un número válido.';
+    window.INVALID_DATE = 'Introduce una fecha válida.';
+    window.REQUIRED_MULTISELECT_MESSAGE = 'Selecciona al menos una opción.';
+    window.translation = {
+      common: {
+        selectedList: '{quantity} lista seleccionada',
+        selectedLists: '{quantity} listas seleccionadas',
+        selectedOption: '{quantity} seleccionado',
+        selectedOptions: '{quantity} seleccionados'
+      }
+    };
+    var AUTOHIDE = Boolean(0);
+  </script>
+  <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
+
+  <!-- =========================================================
+       LÓGICA JAVASCRIPT (TEMARIO 65 TEMAS, MODALES, MENÚ MÓVIL)
        ========================================================= -->
   <script>
     // 1. LOS 65 TEMAS OFICIALES DE EDUCACIÓN FÍSICA DE SECUNDARIA (BOE)
@@ -747,7 +1028,6 @@
       'Didáctica y Evaluación'
     ];
 
-    // Estado del buscador de temario
     let currentBlock = 'Todos';
     let currentQuery = '';
     let showAllTopics = false;
@@ -765,8 +1045,8 @@
             onclick="selectBlock('${block}')"
             class="px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
               active
-                ? 'bg-forest text-paper border-forest'
-                : 'bg-white text-olive border-hairline hover:border-forest hover:text-ink'
+                ? 'bg-navy text-white border-navy'
+                : 'bg-white text-slate border-hairline hover:border-navy hover:text-ink'
             }"
           >
             ${block}
@@ -817,15 +1097,15 @@
           <button
             type="button"
             onclick="openTopicModal(${t.n})"
-            class="w-full text-left px-5 sm:px-6 py-4 hover:bg-paper/70 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6 group"
+            class="w-full text-left px-5 sm:px-6 py-4 hover:bg-paper transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6 group"
           >
             <div class="flex items-baseline gap-4">
-              <span class="font-mono text-xs text-terracotta shrink-0">T.${num}</span>
-              <span class="text-sm sm:text-[15px] text-ink group-hover:text-forest transition-colors leading-snug">${t.title}</span>
+              <span class="font-mono text-xs text-terracotta font-medium shrink-0">T.${num}</span>
+              <span class="text-sm sm:text-[15px] text-ink group-hover:text-terracotta transition-colors leading-snug">${t.title}</span>
             </div>
             <div class="flex items-center gap-3 pl-9 sm:pl-0 shrink-0">
-              <span class="font-mono text-[11px] text-olive bg-surface px-2.5 py-0.5 rounded">${t.block}</span>
-              <svg class="w-4 h-4 text-olive/70 group-hover:text-forest transition-colors hidden sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <span class="font-mono text-[11px] text-slate bg-surface px-2.5 py-0.5 rounded">${t.block}</span>
+              <svg class="w-4 h-4 text-slate/70 group-hover:text-terracotta transition-colors hidden sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6" />
               </svg>
             </div>
@@ -833,7 +1113,6 @@
         `;
       }).join('');
 
-      // Mostrar botón expandir solo cuando estamos en vista completa sin filtro
       if (!q && currentBlock === 'Todos' && filtered.length > 12) {
         toggleWrap.classList.remove('hidden');
         toggleText.textContent = showAllTopics ? 'Ver resumen (12 temas)' : 'Ver los 65 temas completos';
@@ -895,7 +1174,6 @@
       if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) closeModal();
     });
 
-    // Modal de estructura recomendada por tema
     function openTopicModal(num) {
       const topic = SYLLABUS_TOPICS.find((t) => t.n === num);
       if (!topic) return;
@@ -904,22 +1182,22 @@
         `Tema ${padded} · ${topic.block}`,
         topic.title,
         `
-          <p class="text-sm text-olive">Guion editorial recomendado para redactar este tema con solidez y precisión en <strong>2 horas reales de examen</strong> (8–10 caras manuscritas):</p>
+          <p class="text-sm text-slate">Guion editorial recomendado para redactar este tema con solidez y precisión en <strong>2 horas reales de examen</strong> (8–10 caras manuscritas):</p>
           <div class="space-y-3">
             <div class="p-4 rounded-lg bg-white border border-hairline">
-              <span class="font-mono text-xs text-terracotta uppercase">1. Introducción y encuadre (10 %)</span>
-              <p class="mt-1 text-sm text-ink">Justificación del tema en el área de Educación Física, relevancia para el desarrollo integral del adolescente y conexión directa con la LOMLOE (RD 217/2022 y RD 243/2022).</p>
+              <span class="font-mono text-xs text-terracotta uppercase font-medium">1. Introducción y encuadre (10 %)</span>
+              <p class="mt-1 text-sm text-ink">Justificación del tema en Educación Física, relevancia para el desarrollo integral del adolescente y conexión directa con la LOMLOE (RD 217/2022, RD 243/2022 y Decretos 65/2022 y 64/2022 en Madrid).</p>
             </div>
             <div class="p-4 rounded-lg bg-white border border-hairline">
-              <span class="font-mono text-xs text-terracotta uppercase">2. Desarrollo científico-técnico (55 %)</span>
+              <span class="font-mono text-xs text-terracotta uppercase font-medium">2. Desarrollo científico-técnico (55 %)</span>
               <p class="mt-1 text-sm text-ink">Definición rigurosa de conceptos, clasificaciones actualizadas y fundamentos del bloque <strong>${topic.block}</strong>, citando autores de referencia vigentes sin saturar de fechas innecesarias.</p>
             </div>
             <div class="p-4 rounded-lg bg-white border border-hairline">
-              <span class="font-mono text-xs text-terracotta uppercase">3. Transposición didáctica al patio (25 %)</span>
+              <span class="font-mono text-xs text-terracotta uppercase font-medium">3. Transposición didáctica al patio (25 %)</span>
               <p class="mt-1 text-sm text-ink">Aplicación práctica en ESO y Bachillerato: criterios de diseño de tareas, atención a la diversidad (DUA), seguridad en pista y evaluación formativa.</p>
             </div>
             <div class="p-4 rounded-lg bg-white border border-hairline">
-              <span class="font-mono text-xs text-terracotta uppercase">4. Conclusión y bibliografía selecta (10 %)</span>
+              <span class="font-mono text-xs text-terracotta uppercase font-medium">4. Conclusión y bibliografía selecta (10 %)</span>
               <p class="mt-1 text-sm text-ink">Síntesis personal con criterio docente y selección de 4–5 referencias bibliográficas y normativas reales y coherentes con lo citado en el texto.</p>
             </div>
           </div>
@@ -927,7 +1205,6 @@
       );
     }
 
-    // Modales de Muestras Abiertas
     function openSampleModal(type) {
       if (type === 'supuesto') {
         openModal(
@@ -944,7 +1221,7 @@
               <p class="mt-1.5 text-sm">Grupo heterogéneo con dos condicionantes clave: un alumno con esguince de tobillo grado I (14 días sin impacto ni carga) y dos alumnas con baja autoeficacia motriz y miedo al contacto físico en actividades gimnásticas.</p>
             </div>
             <div>
-              <h4 class="font-serif text-lg text-ink">2. Encuadre normativo (LOMLOE · RD 217/2022)</h4>
+              <h4 class="font-serif text-lg text-ink">2. Encuadre normativo (LOMLOE · RD 217/2022 y Decreto 65/2022)</h4>
               <p class="mt-1.5 text-sm">Vinculación directa con la <strong>Competencia Específica 3</strong> (autorregulación emocional, habilidades sociales y resolución pacífica de conflictos) y la <strong>Competencia Específica 4</strong> (manifestaciones expresivas y composiciones colectivas con soporte rítmico).</p>
             </div>
             <div>
@@ -997,7 +1274,6 @@
       }
     }
 
-    // Modales Legales (RGPD España)
     function openLegalModal(doc) {
       if (doc === 'aviso') {
         openModal(
@@ -1022,9 +1298,9 @@
             <p class="text-sm">De conformidad con el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD), te informamos sobre el tratamiento de tus datos personales en <strong>educafis.es</strong>:</p>
             <ul class="text-sm space-y-2 list-disc pl-5">
               <li><strong>Responsable del tratamiento:</strong> [COMPLETAR NOMBRE/NIF] (hola@educafis.es).</li>
-              <li><strong>Finalidad:</strong> Enviar la newsletter semanal con contenidos de preparación de oposiciones de Educación Física y avisos sobre la apertura del Campus EducaFis.</li>
-              <li><strong>Legitimación:</strong> Consentimiento expreso del interesado mediante la marcación voluntaria de la casilla correspondiente.</li>
-              <li><strong>Encargados del tratamiento:</strong> Los datos de suscripción se gestionarán a través de Brevo (Sendinblue SAS, Unión Europea), garantizando el cumplimiento del RGPD. No se cederán datos a terceros salvo obligación legal.</li>
+              <li><strong>Finalidad:</strong> Enviarte la guía gratuita solicitada (Supuesto de La Marcha), la newsletter semanal con contenidos de preparación de oposiciones de Educación Física y avisos sobre la apertura del Campus EducaFis.</li>
+              <li><strong>Legitimación:</strong> Consentimiento expreso del interesado mediante la marcación voluntaria de la casilla correspondiente y confirmación por doble opt-in.</li>
+              <li><strong>Encargados del tratamiento:</strong> Los datos de suscripción se gestionan a través de Brevo (Sendinblue SAS, Unión Europea), garantizando el cumplimiento del RGPD. No se cederán datos a terceros salvo obligación legal.</li>
               <li><strong>Derechos:</strong> Puedes ejercer tus derechos de acceso, rectificación, supresión, limitación y oposición escribiendo a hola@educafis.es, o darte de baja en un solo clic al final de cada correo.</li>
             </ul>
           `
@@ -1037,7 +1313,7 @@
             <p class="text-sm">Esta página web estática (<strong>educafis.es</strong>) respeta al máximo tu privacidad:</p>
             <ul class="text-sm space-y-2 list-disc pl-5">
               <li><strong>Cero cookies publicitarias ni de rastreo:</strong> No utilizamos cookies de perfilado, píxeles de redes sociales ni analítica invasiva de terceros.</li>
-              <li><strong>Seguridad técnica perimetral:</strong> El tráfico web se protege a través de la red de Cloudflare, que puede emplear únicamente mecanismos técnicos estrictamente necesarios para la seguridad y prevención de ataques (WAF/anti-DDoS), exentos de consentimiento según la normativa vigente.</li>
+              <li><strong>Gestión DNS y seguridad:</strong> Los registros DNS se gestionan a través de Cloudflare y el alojamiento estático en GitHub Pages sin cookies de seguimiento comercial.</li>
             </ul>
             <p class="text-sm">Si en el futuro se incorporaran servicios que requieran cookies no esenciales, se actualizará esta política y se solicitará tu consentimiento previo mediante un panel de configuración.</p>
           `
@@ -1045,37 +1321,7 @@
       }
     }
 
-    // 3. VALIDACIÓN DEL FORMULARIO DE NEWSLETTER (SIN ALERT)
-    const nlForm = document.getElementById('newsletter-form');
-    const nlFeedback = document.getElementById('nl-feedback');
-
-    nlForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const email = document.getElementById('nl-email').value.trim();
-      const rgpd = document.getElementById('nl-rgpd').checked;
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-      nlFeedback.classList.remove('hidden', 'bg-terracotta/20', 'text-paper', 'border', 'border-terracotta/40', 'bg-paper', 'text-forest');
-
-      if (!emailRegex.test(email)) {
-        nlFeedback.textContent = 'Introduce una dirección de correo electrónico válida para poder suscribirte.';
-        nlFeedback.classList.add('bg-terracotta/20', 'text-paper', 'border', 'border-terracotta/40');
-        return;
-      }
-
-      if (!rgpd) {
-        nlFeedback.textContent = 'Debes marcar la casilla de aceptación de la Política de Privacidad antes de continuar.';
-        nlFeedback.classList.add('bg-terracotta/20', 'text-paper', 'border', 'border-terracotta/40');
-        return;
-      }
-
-      // CONEXIÓN BREVO: sustituye este bloque por el envío real (fetch o action del formulario de Brevo)
-      nlFeedback.textContent = 'Solicitud registrada correctamente. Cuando conectes tu cuenta de Brevo, este formulario enviará automáticamente el correo de confirmación.';
-      nlFeedback.classList.add('bg-paper', 'text-forest', 'font-medium');
-      nlForm.reset();
-    });
-
-    // 4. MENÚ MÓVIL
+    // 3. MENÚ MÓVIL
     const mobileBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     const iconOpen = document.getElementById('icon-menu-open');
