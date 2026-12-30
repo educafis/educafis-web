@@ -1,0 +1,25 @@
+{
+  "name": "EducaFis · Oposiciones EF Secundaria Madrid",
+  "short_name": "EducaFis",
+  "description": "Preparación de oposiciones de Educación Física de Secundaria en Madrid (0590/017).",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F7",
+  "theme_color": "#FAF9F7",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
